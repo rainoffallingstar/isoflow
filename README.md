@@ -1,6 +1,6 @@
-# stringtie_tabs
+# isoflow
 
-This repository wraps a mouse RNA-seq transcript/isoform workflow built around **StringTie** (assembly/quantification) and **IsoformSwitchAnalyzeR** (isoform switch detection + predicted consequences). The primary interface is a Go CLI (`isoflow`) that prepares IsoformSwitchAnalyzeR-ready inputs from BAMs.
+This repository wraps a mouse RNA-seq transcript/isoform workflow built around **StringTie** (assembly/quantification) and **IsoformSwitchAnalyzeR** (isoform switch detection + predicted consequences). The primary interface is a Go CLI (`isoflow`) that prepares IsoformSwitchAnalyzeR-ready inputs from BAMs and emits files you can feed into your own Part1/Part2 R scripts.
 
 ## Repo Layout
 - `cmd/isoflow/`: Go CLI source.
@@ -57,8 +57,15 @@ Rscript isoform_analysis.R data_dir=testdata design=design.tsv readlen=150
 ```
 
 ## Requirements
-- External tools for `isoflow run`: `stringtie`, `gffcompare`, `gffread`
-- R workflow: `Rscript` + required R packages (IsoformSwitchAnalyzeR + dependencies)
+- Build from source: Go `1.22+`
+- External tools for `isoflow run` (must be in `PATH`):
+  - `stringtie` (assembly/merge/quant; this repo was validated with StringTie 3.x)
+  - `gffcompare` (for annotating the merged transcriptome)
+  - `gffread` (to extract transcript FASTA from GTF + genome FASTA)
+- R workflow (optional): `Rscript` + required R packages (`IsoformSwitchAnalyzeR` + dependencies)
+
+## Releases
+GitHub Actions builds cross-platform binaries and publishes a release on every push to `main` and on manual trigger. Releases use a **UTC date tag** (e.g. `2026-03-13`), and multiple builds on the same day reuse the same tag/release.
 
 ## Upstream provenance (not tracked here)
 This directory does **not** record the exact commands/versions used to generate:
