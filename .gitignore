@@ -1,0 +1,22 @@
+# Build artifacts
+/isoflow
+/sttabs
+*.exe
+*.test
+*.out
+
+# Go tooling
+/bin/
+
+# R / analysis scratch
+.Rhistory
+.Rproj.user/
+*.RData
+
+# Pipeline outputs (from isoflow run)
+/out/
+
+# Large analysis data (kept locally under testdata/)
+/testdata/**
+!/testdata/
+!/testdata/README.md
